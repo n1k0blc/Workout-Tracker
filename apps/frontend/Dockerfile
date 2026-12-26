@@ -26,6 +26,9 @@ RUN pnpm run build
 # Production Stage
 FROM node:22-alpine
 
+# The node image can lag behind Alpine's security fixes, so take them at build time.
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 RUN corepack enable

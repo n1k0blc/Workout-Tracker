@@ -14,14 +14,23 @@ overrides:
   # Transitive via prisma's bundled MySQL driver (we are Postgres-only, never
   # exercised at runtime) - 3.22.0 is the patched version for
   # GHSA-3f6p-5ww8-9rcr / GHSA-rgwj-5xj2-c3m3 (issue #170).
-  mysql2: ^3.22.0
+  # 3.25.0 also patches GHSA-f763-mv98-7rv9.
+  mysql2: ^3.25.0
   # Transitive via shadcn (a frontend runtime dependency) and its @dotenvx/dotenvx.
   # 7.29.1 patches GHSA-rfgv-xxqx-mfg5 (DoS) and GHSA-w293-vg96-wgc3 (TLS validation bypass).
   undici: ^7.30.1
   # Dev-only chains a lockfile refresh doesn't reach on its own: webpack's postcss
   # (GHSA-68fv-2mgg-jv7q) and vitest's vite (GHSA-587h-7wmj-h5pm).
   source-map-js: ^1.2.2
-  vite@^8: ^8.2.4
+  vite@^8: ^8.3.7
+  # Patches for advisories that a parent's own range or pin would otherwise hold back:
+  # GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh and GHSA-w3gc-668g-rf8f (cross-spawn),
+  # GHSA-7589-6fvf-x4pw (effect, pinned by @prisma/config), GHSA-wp8c-jm64-5g84 (parse5)
+  # and GHSA-mc5p-3gj7-h877 (es-toolkit).
+  cross-spawn: ^7.1.1
+  effect: ^3.22.1
+  parse5: ^8.1.1
+  es-toolkit: ^1.53.1
   # Transitive via minimatch from jest, @nestjs/cli and eslint, on three major lines that
   # their minimatch versions need, so one override per line. Patched versions of
   # GHSA-qhr7-859c-m2p7 and GHSA-6j4f-fj2g-mc7p.

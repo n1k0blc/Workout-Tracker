@@ -31,6 +31,9 @@ RUN pnpm run build
 # Production Stage
 FROM node:22-alpine
 
+# The node image can lag behind Alpine's security fixes, so take them at build time.
+RUN apk upgrade --no-cache
+
 # Needed for the healthcheck in docker-compose.prod.yml (wget http://localhost:3001/api/health)
 RUN apk add --no-cache wget
 
