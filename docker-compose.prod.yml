@@ -1,7 +1,8 @@
 services:
   # PostgreSQL Database (Production)
   postgres:
-    image: postgres:16-alpine
+    build:
+      context: docker/postgres
     container_name: workout-tracker-db-prod
     restart: always
     env_file:
