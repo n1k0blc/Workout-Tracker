@@ -1,0 +1,29 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1;
+  objectVersion = 77;
+  objects = {
+    A0000000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Spike.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    A0000000000000000000002 = {isa = PBXFileSystemSynchronizedRootGroup; path = Spike; sourceTree = "<group>"; };
+    A0000000000000000000003 = {isa = PBXGroup; children = (A0000000000000000000002, A0000000000000000000004); sourceTree = "<group>"; };
+    A0000000000000000000004 = {isa = PBXGroup; children = (A0000000000000000000001); name = Products; sourceTree = "<group>"; };
+    A0000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = A0000000000000000000008; buildPhases = (A0000000000000000000010); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (A0000000000000000000002); name = Spike; productName = Spike; productReference = A0000000000000000000001; productType = "com.apple.product-type.application"; };
+    A0000000000000000000010 = {isa = PBXSourcesBuildPhase; files = (); };
+    A0000000000000000000006 = {isa = PBXProject; buildConfigurationList = A0000000000000000000007; mainGroup = A0000000000000000000003; productRefGroup = A0000000000000000000004; targets = (A0000000000000000000005); };
+    A0000000000000000000007 = {isa = XCConfigurationList; buildConfigurations = (A0000000000000000000009); defaultConfigurationName = Debug; };
+    A0000000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (A000000000000000000000A); defaultConfigurationName = Debug; };
+    A0000000000000000000009 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+      SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 26.0; SWIFT_VERSION = 5.0;
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+      ONLY_ACTIVE_ARCH = YES; }; };
+    A000000000000000000000A = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+      CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = 7G76GKBAND;
+      PRODUCT_BUNDLE_IDENTIFIER = com.somamorph.spike; PRODUCT_NAME = "$(TARGET_NAME)";
+      GENERATE_INFOPLIST_FILE = YES; INFOPLIST_FILE = Info.plist;
+      INFOPLIST_KEY_CFBundleDisplayName = "Somamorph Spike";
+      INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+      INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+      TARGETED_DEVICE_FAMILY = 1; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1; }; };
+  };
+  rootObject = A0000000000000000000006;
+}
