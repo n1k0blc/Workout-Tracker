@@ -57,7 +57,8 @@ jobs:
             dockerfile: apps/frontend/Dockerfile
             image: workout-tracker-frontend:ci
           - name: postgres
-            image: postgres:16-alpine
+            dockerfile: docker/postgres/Dockerfile
+            image: workout-tracker-postgres:ci
     steps:
       - uses: actions/checkout@v4
 
