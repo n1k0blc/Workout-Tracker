@@ -245,6 +245,23 @@ say.
   next time the user sees the app. A failed save keeps the Entwurf and asks again after an
   hour; two tabs sharing the Entwurf run the outcome once (`runExclusively`).
 
+### Offline-Workouts (iOS app)
+
+Decided, not yet built. See
+[ADR-0012](docs/adr/0012-finished-workouts-are-saved-on-the-phone-first.md).
+
+- **Nicht gesendetes Workout** (unsent workout) — a finished workout that is stored on the phone and
+  that the server has not confirmed yet. Not an Entwurf: it is complete and can no longer be
+  changed. It belongs to one account, survives the end of a session, shows in Verlauf as "not sent
+  yet", and counts on the phone for "today is done" and for the last performance.
+
+- **Abgelehntes Workout** (refused workout) — an unsent workout the server refused for good. It stays
+  on the phone until the user sends it again successfully or discards it.
+
+- **Tolerantes Speichern** (tolerant save) — how the server saves a workout sent from the phone: a
+  reference that no longer exists (Zyklus day, Vorlage) is dropped and reported instead of the
+  workout being refused.
+
 ### Übungen (exercise catalogue)
 
 - **Übung-Übersetzung** — the 115 catalogue Übungen (`isCustom = false`) show their name in the
