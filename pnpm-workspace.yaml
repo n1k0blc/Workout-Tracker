@@ -10,7 +10,8 @@ overrides:
   # and shadcn (a frontend *runtime* dependency, not dev-only)>cosmiconfig. All accept
   # ^3.13+, and 3.15.2 is the patched version for GHSA-2883-xcg3-v3hh (issue #170) - this
   # can't be dropped just because one of these chains (e.g. Jest) gets upgraded away.
-  js-yaml: ^3.15.2
+  # 3.15.3 also patches GHSA-2xrw-5p2q-h55j.
+  js-yaml: ^3.15.3
   # Transitive via prisma's bundled MySQL driver (we are Postgres-only, never
   # exercised at runtime) - 3.22.0 is the patched version for
   # GHSA-3f6p-5ww8-9rcr / GHSA-rgwj-5xj2-c3m3 (issue #170).

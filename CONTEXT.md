@@ -61,8 +61,19 @@ say.
   matching header. `SameSite=Lax` on all three cookies and the same-origin production deployment
   (Cloudflare routes `/api` to the backend under `workout.nikobjelic.com`, no cross-origin cookie
   attachment at all) are the two further independent layers behind that. Covered by
-  `csrf.middleware.spec.ts`. Re-flag only if the token transport changes (e.g. a mobile client
-  reintroducing bearer-header auth) or a route bypasses the global middleware.
+  `csrf.middleware.spec.ts`. The native app's bearer transport
+  ([ADR-0011](docs/adr/0011-the-native-app-authenticates-with-bearer-tokens.md)) keeps this
+  closed only if a request with a bearer header ignores cookies entirely and only such requests
+  skip the check. Re-flag if that stops holding or a route bypasses the global middleware.
+
+- **Native Anmeldung** (decided, not yet built) — the iOS app signs in with bearer tokens
+  instead of cookies and keeps its Refresh-Token in the Keychain of that one device. Its session
+  lasts 1 year from the last refresh (web: 30 days), and a lost refresh response is retried
+  rather than treated as reuse, as long as the successor was never used. The bullets above
+  describe the web session. See ADR-0011.
+
+- **Auf allen Geräten abmelden** (log out on all devices, decided, not yet built) — ends every
+  session of the user, web and native. Offered on both, with no list of devices.
 
 ### Ernährung (nutrition)
 
@@ -233,6 +244,23 @@ say.
   day, so it does not mark today as done), an incomplete one is discarded. A toast reports it the
   next time the user sees the app. A failed save keeps the Entwurf and asks again after an
   hour; two tabs sharing the Entwurf run the outcome once (`runExclusively`).
+
+### Offline-Workouts (iOS app)
+
+Decided, not yet built. See
+[ADR-0012](docs/adr/0012-finished-workouts-are-saved-on-the-phone-first.md).
+
+- **Nicht gesendetes Workout** (unsent workout) — a finished workout that is stored on the phone and
+  that the server has not confirmed yet. Not an Entwurf: it is complete and can no longer be
+  changed. It belongs to one account, survives the end of a session, shows in Verlauf as "not sent
+  yet", and counts on the phone for "today is done" and for the last performance.
+
+- **Abgelehntes Workout** (refused workout) — an unsent workout the server refused for good. It stays
+  on the phone until the user sends it again successfully or discards it.
+
+- **Tolerantes Speichern** (tolerant save) — how the server saves a workout sent from the phone: a
+  reference that no longer exists (Zyklus day, Vorlage) is dropped and reported instead of the
+  workout being refused.
 
 ### Übungen (exercise catalogue)
 
