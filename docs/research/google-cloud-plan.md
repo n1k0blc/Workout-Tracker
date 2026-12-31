@@ -1,11 +1,12 @@
-# Draft plan: Google Cloud, kept portable
+# Plan: Google Cloud, kept portable
 
-Draft for [#205](https://github.com/n1k0blc/Workout-Tracker/issues/205), 2026-12-31. Costs and general comparison:
+Plan for [#205](https://github.com/n1k0blc/Workout-Tracker/issues/205), 2026-12-31. Costs and general comparison:
 [gcp-azure-hosting.md](gcp-azure-hosting.md). Nothing here is deployed or tested. Google facts come from search-tool
 summaries of the linked pages.
 
-**Chosen by the product owner:** Google Cloud; the app stays containerized and can move to another provider at will.
-**Everything else below is a proposal.**
+**Accepted by the product owner on 2026-12-31:** Google Cloud; the app stays containerized and can move to another provider
+at will; one Cloud Run service in Belgium with sleeping containers to start; staging on Google; a small database without
+an SLA; Google backups plus a nightly copy on the Pi. The remaining details are still proposals.
 
 ## The portability rule
 
@@ -20,7 +21,7 @@ environment variables. The full stack must keep starting with Docker Compose. Th
 | Google Secret Manager filling environment variables | Reading secrets through Google's API |
 | User accounts and login staying in our own API | Google or Firebase login as the only way in |
 
-## Proposed setup
+## Setup
 
 - **Region:** Belgium, `europe-west1`. Cheaper price tier, and domain mapping is offered there [1][2].
 - **One Cloud Run service with two containers.** The website receives all traffic and forwards `/api` to the API over
@@ -51,7 +52,7 @@ environment variables. The full stack must keep starting with Docker Compose. Th
 
 - Google: 7 days of automated backups and point-in-time restore, the Enterprise edition defaults [6]. Not confirmed for
   shared-core databases.
-- Independent copy: a nightly `pg_dump` stored outside Google. Proposal: the Pi fetches it, reusing `backup.sh`'s 30-day
+- Independent copy: a nightly `pg_dump` stored outside Google. The Pi fetches it, reusing `backup.sh`'s 30-day
   rotation. Costs nothing extra and survives losing the Google account.
 - Restore test: load the latest dump into the Compose stack, start the app, log in. Once before go-live, then every
   three months. This also proves the app can leave Google.
