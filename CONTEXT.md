@@ -61,8 +61,19 @@ say.
   matching header. `SameSite=Lax` on all three cookies and the same-origin production deployment
   (Cloudflare routes `/api` to the backend under `workout.nikobjelic.com`, no cross-origin cookie
   attachment at all) are the two further independent layers behind that. Covered by
-  `csrf.middleware.spec.ts`. Re-flag only if the token transport changes (e.g. a mobile client
-  reintroducing bearer-header auth) or a route bypasses the global middleware.
+  `csrf.middleware.spec.ts`. The native app's bearer transport
+  ([ADR-0011](docs/adr/0011-the-native-app-authenticates-with-bearer-tokens.md)) keeps this
+  closed only if a request with a bearer header ignores cookies entirely and only such requests
+  skip the check. Re-flag if that stops holding or a route bypasses the global middleware.
+
+- **Native Anmeldung** (decided, not yet built) — the iOS app signs in with bearer tokens
+  instead of cookies and keeps its Refresh-Token in the Keychain of that one device. Its session
+  lasts 1 year from the last refresh (web: 30 days), and a lost refresh response is retried
+  rather than treated as reuse, as long as the successor was never used. The bullets above
+  describe the web session. See ADR-0011.
+
+- **Auf allen Geräten abmelden** (log out on all devices, decided, not yet built) — ends every
+  session of the user, web and native. Offered on both, with no list of devices.
 
 ### Ernährung (nutrition)
 
