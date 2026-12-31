@@ -70,6 +70,26 @@ pauses until the next month, which rules it out for production.
   That is weaker than Hetzner on #205's "nothing leaves the EU" test.
 - Where Amplify keeps CDN copies, logs and login data was not found. **An EU region alone does not prove the claim.**
 
+## Follow-up: containers on AWS
+
+An AWS sales chat (pasted by the product owner, 2026-12-31) confirmed that Amplify does not run arbitrary containers. It
+described Gen 2, not Gen 3, and suggested App Runner or ECS Fargate.
+
+- **App Runner is not an option.** Several third-party sources report it closed to new customers on 2026-04-30, with ECS
+  Express Mode as the recommended replacement [17].
+- **ECS Express Mode** has no surcharge; Fargate and a load balancer are billed, and services can share the load
+  balancer [18]. One secondary source says at least one task always runs, so it does not sleep [19].
+
+| Item (USD per month, 730 h) | Estimate |
+|---|---|
+| Two Fargate tasks (website, API), 0.25 vCPU / 0.5 GB each, US East rates [19] | about $18 |
+| Load balancer, before traffic (third party) [19] | about $22 |
+| RDS PostgreSQL `db.t4g.micro` Frankfurt, $0.019/h, + 20 GB at $0.137 (third party) [20] | about $17 |
+| **Production** | **about $57** |
+| **Production + staging**, sharing the load balancer | **about $91** |
+
+Public IP, registry, log and tax costs are excluded. Whether the smallest task size is enough was not tested.
+
 ## Not established
 
 Commercial-use terms per plan, per-seat pricing, where logs and CDN data live, `pg_restore` support, NestJS on either
@@ -97,3 +117,9 @@ Amplify, and a native scheduler.
     https://aws.amazon.com/lightsail/faq/
 16. https://aws.amazon.com/compliance/eu-data-protection/ and
     https://docs.aws.amazon.com/whitepapers/latest/navigating-gdpr-compliance/in-detail.html
+17. https://encore.dev/articles/end-of-app-runner and
+    https://kkm-mako.com/en/blog/articles/aws-app-runner-end-of-new-customers/
+18. https://docs.aws.amazon.com/en_en/AmazonECS/latest/developerguide/express-service-overview.html
+19. https://dev.to/abhijais1/aws-app-runner-alternatives-ecs-express-mode-and-where-else-to-run-your-container-23mp and
+    https://meteorops.com/blog/ecs-vs-eks (which post gave which figure was not verified)
+20. https://sparecores.com/database/aws/db.t4g.micro and https://tools.getfinops.cloud/rds-cost-calculator/
