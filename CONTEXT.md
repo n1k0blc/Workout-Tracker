@@ -80,6 +80,15 @@ say.
   logging out, which deletes nothing. See
   [ADR-0014](docs/adr/0014-deleting-an-account-removes-its-shared-content.md).
 
+- **Einwilligung in Gesundheitsdaten** (health-data consent, decided, not yet built) — the user's
+  explicit agreement that the app stores their health data, given separately from everything else at
+  registration; existing users give it once at their next login. Withdrawn by deleting the entries
+  or the account.
+
+- **Demo-Konto** (demo account, decided, not yet built) — one of two scripted accounts in
+  production that Apple's reviewers use: one for the review, one for testing Konto löschen. It
+  holds invented data and is reset before every App Store submission.
+
 ### Ernährung (nutrition)
 
 - **Abschnitt** — a named division of a user's eating day: **Frühstück**, **Mittagessen**,
