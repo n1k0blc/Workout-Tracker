@@ -75,6 +75,11 @@ say.
 - **Auf allen Geräten abmelden** (log out on all devices, decided, not yet built) — ends every
   session of the user, web and native. Offered on both, with no list of devices.
 
+- **Konto löschen** (account deletion, decided, not yet built) — the user removes their account and
+  everything they own, at once and for good, after entering their password. Different from
+  logging out, which deletes nothing. See
+  [ADR-0014](docs/adr/0014-deleting-an-account-removes-its-shared-content.md).
+
 ### Ernährung (nutrition)
 
 - **Abschnitt** — a named division of a user's eating day: **Frühstück**, **Mittagessen**,
@@ -114,6 +119,10 @@ say.
   together (ADR-0003), name order within each group (#155). Nothing is hidden. Code: `Food` /
   `FoodPortion`.
 
+- **Verwaiste Zutat** (orphaned ingredient, decided, not yet built) — a Lebensmittel whose creator
+  deleted their account while another user's Mahlzeit still uses it. It exists only as an
+  ingredient there, with no creator and no barcode, and cannot be found or scanned. See ADR-0014.
+
 - **Mahlzeit** (meal, a saved combination of foods) — the other shared library an Eintrag can
   be logged from, built in the "Mahlzeiten" tab of Vorlagen. A Mahlzeit has a name and an
   ordered list of **Zutaten** (`MealItem`: a `Food` + a `quantity` in g/ml, `order` 1-based
@@ -125,7 +134,7 @@ say.
   the Abschnitt page groups them under "MAHLZEIT &lt;name&gt;"; a single ingredient entry can
   then be edited or removed on its own. Same sharing rules as Lebensmittel (ADR-0003): every
   Mahlzeit is visible to every user, only the creator edits or deletes it (**403** otherwise),
-  `createdById` is nullable so the row outlives its creator's account, deletion is soft, and
+  deletion is soft, a Mahlzeit is deleted with its creator's account (ADR-0014, not yet built), and
   the creator's name is never shown ("Meine" marker only). A Mahlzeit resolves and computes
   even when one of its foods has been soft-deleted; it cannot contain another Mahlzeit;
   duplicate names are allowed. Code: `Meal` / `MealItem`.
@@ -253,7 +262,8 @@ Decided, not yet built. See
 - **Nicht gesendetes Workout** (unsent workout) — a finished workout that is stored on the phone and
   that the server has not confirmed yet. Not an Entwurf: it is complete and can no longer be
   changed. It belongs to one account, survives the end of a session, shows in Verlauf as "not sent
-  yet", and counts on the phone for "today is done" and for the last performance.
+  yet", and counts on the phone for "today is done" and for the last performance. Deleting the
+  account on that phone removes it; on any other phone it stays until a year without login.
 
 - **Abgelehntes Workout** (refused workout) — an unsent workout the server refused for good. It stays
   on the phone until the user sends it again successfully or discards it.

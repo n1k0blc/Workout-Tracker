@@ -4,7 +4,8 @@ Date: 2026-09-08
 
 ## Status
 
-Accepted
+Accepted. What happens to these rows when their creator deletes the account is decided in
+[ADR-0014](0014-deleting-an-account-removes-its-shared-content.md).
 
 ## Context
 
