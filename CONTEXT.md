@@ -82,8 +82,13 @@ say.
 
 - **Einwilligung in Gesundheitsdaten** (health-data consent, decided, not yet built) — the user's
   explicit agreement that the app stores their health data, given separately from everything else at
-  registration; existing users give it once at their next login. Withdrawn by deleting the entries
-  or the account.
+  registration; existing users give it once at their next login. It covers workouts, diary, daily
+  targets, height, body weight and BMI. There is no account without it: whoever declines can only
+  log out or delete the account. Withdrawn by deleting the entries or the account. The wording is in
+  [docs/legal/consent.md](docs/legal/consent.md).
+
+- **Mindestalter** (minimum age, decided, not yet built) — 16 in every country, confirmed at
+  registration and checked against the birth date if one is given. The code still says 13.
 
 - **Demo-Konto** (demo account, decided, not yet built) — one of two scripted accounts in
   production that Apple's reviewers use: one for the review, one for testing Konto löschen. It
