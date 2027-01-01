@@ -8,6 +8,10 @@ Accepted, not yet built. Decided in #208. Changes one rule of
 [ADR-0003](0003-user-created-foods-and-meals-are-shared.md): shared rows no longer simply outlive
 their creator's account.
 
+The rule that keeps a Lebensmittel as an ingredient in another user's Mahlzeit is superseded by
+[ADR-0015](0015-user-created-foods-and-meals-are-private.md). Foods and meals become private first, so
+every Lebensmittel of the user is deleted. The rest of this ADR stands.
+
 ## Context
 
 The App Store requires account deletion inside the app (Guideline 5.1.1(v)). Apple expects content

@@ -4,8 +4,8 @@ Date: 2026-09-08
 
 ## Status
 
-Accepted. What happens to these rows when their creator deletes the account is decided in
-[ADR-0014](0014-deleting-an-account-removes-its-shared-content.md).
+Superseded by [ADR-0015](0015-user-created-foods-and-meals-are-private.md): user-created foods and
+meals become private. That is not built yet, so until then the code follows this ADR.
 
 ## Context
 

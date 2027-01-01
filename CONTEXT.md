@@ -119,9 +119,12 @@ say.
   together (ADR-0003), name order within each group (#155). Nothing is hidden. Code: `Food` /
   `FoodPortion`.
 
-- **Verwaiste Zutat** (orphaned ingredient, decided, not yet built) — a Lebensmittel whose creator
-  deleted their account while another user's Mahlzeit still uses it. It exists only as an
-  ingredient there, with no creator and no barcode, and cannot be found or scanned. See ADR-0014.
+- **Eigenes Lebensmittel / Katalog** (decided, not yet built) — an **eigenes Lebensmittel** is a
+  `USER` food and becomes visible only to its creator, and so does a Mahlzeit. The **Katalog** is
+  the `SEED` and `OPEN_FOOD_FACTS` foods, shared by everyone and read-only. A barcode will be
+  unique within the Katalog and within one user's own foods, and a scan checks the user's own
+  foods first. This replaces the sharing described in the entries around this one. There is no
+  "verified" Lebensmittel. See [ADR-0015](docs/adr/0015-user-created-foods-and-meals-are-private.md).
 
 - **Mahlzeit** (meal, a saved combination of foods) — the other shared library an Eintrag can
   be logged from, built in the "Mahlzeiten" tab of Vorlagen. A Mahlzeit has a name and an
