@@ -289,6 +289,20 @@ Decided, not yet built. See
   reference that no longer exists (Zyklus day, Vorlage) is dropped and reported instead of the
   workout being refused.
 
+### Web und iOS-App
+
+Decided, not yet built. See
+[ADR-0017](docs/adr/0017-the-web-shows-data-and-never-changes-it.md).
+
+- **Produktseite** (product page) — the public start page that presents the iOS app. Everyone sees the
+  same page, logged in or not.
+
+- **Leseansicht** (read-only web) — what a logged-in user gets on the web: Analytics, Zyklen and
+  Verlauf without any way to change them, plus the account settings in the profile.
+
+- **Umstellung** (the switch) — the day the web loses its screens for logging and editing, at most 8
+  weeks after the App Store release. Until then the web works as before and announces the date.
+
 ### App-Versionen (iOS app)
 
 Decided, not yet built. See
