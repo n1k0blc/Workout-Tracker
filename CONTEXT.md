@@ -284,6 +284,25 @@ Decided, not yet built. See
   reference that no longer exists (Zyklus day, Vorlage) is dropped and reported instead of the
   workout being refused.
 
+### App-Versionen (iOS app)
+
+Decided, not yet built. See
+[ADR-0016](docs/adr/0016-old-app-versions-are-served-through-converters.md).
+
+- **App-Version** — the release a user has installed, such as 1.4.0. Decides whether the app is too
+  old. Not the API-Version: many App-Versionen can share one.
+
+- **API-Version** — the whole number naming the request and response format an app understands. Goes
+  up only for a breaking change. The web has none and always uses the newest format.
+
+- **Mindestversion** (minimum version) — the oldest App-Version the server still serves. Below it the
+  app shows **Update erforderlich** for everything that needs the server; logging a workout still
+  works.
+
+- **Update-Hinweis** (update notice) — a dismissible suggestion to update, shown only for an important
+  fix or at least 30 days before a version falls below the Mindestversion. Never shown for an
+  ordinary update.
+
 ### Übungen (exercise catalogue)
 
 - **Übung-Übersetzung** — the 115 catalogue Übungen (`isCustom = false`) show their name in the

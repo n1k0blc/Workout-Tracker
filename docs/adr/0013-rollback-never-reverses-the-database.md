@@ -29,4 +29,5 @@ releases: the first stops using it, the second removes it.
 - A schema cleanup has to wait for the next release.
 - Going back more than one release is only safe if no migration in between removed something the older
   version needs.
-- This covers the server only. Old iOS app versions live much longer (#213).
+- This covers the server only. Old iOS app versions live much longer, see
+  [ADR-0016](0016-old-app-versions-are-served-through-converters.md).

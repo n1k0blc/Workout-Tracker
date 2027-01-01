@@ -49,7 +49,8 @@ The full sync contract is in the resolution of #203.
 
 - An unsent workout cannot be edited or deleted. The server may already have it, and would ignore a
   second version with the same id.
-- The server must keep accepting requests written by older app versions (#213).
+- The server must keep accepting requests written by older app versions, without a time limit
+  ([ADR-0016](0016-old-app-versions-are-served-through-converters.md)).
 - Until a workout is sent, the web does not know about it and still recommends today's workout.
 - "Today's workout" and the "last performance" order get a second implementation on the phone, since
   the server cannot count workouts it has not received. Both sides need the same test cases (#240).
